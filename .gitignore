@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+*.local
+taker-proof.json
+payout-summary.json
+coverage/
