@@ -12,6 +12,26 @@ ERC-8021 attribution suffix. The agent itself is registered on ERC-8004.
 > [Run the demo](#run-the-demo-mainnet) and
 > [What is still needed](#what-is-still-needed-before-the-mainnet-demo)).
 
+## Live demo
+
+**Demo video (dry run, 15 s):** [demo-dry-run.mp4](demo-dry-run.mp4) — the full
+payout pipeline against mocked Textile + mocked chain: levels → preview →
+firm quote → approve → swap → submit/poll → verify → payout, ending with the
+verification summary. No real funds move; the tx hashes in the video are mock
+values.
+
+**Live on-chain proof:** the taker wallet
+[`0x4758E33dF536bF641BAE5F64963B6Aa88347e2C4`](https://celoscan.io/address/0x4758E33dF536bF641BAE5F64963B6Aa88347e2C4)
+holds **0.25 CELO + 0.10 USDT** on Celo mainnet (3 txs, re-verified live
+4 Dec 2026). The 0.10 USDT is below Textile's 1 USDT floor, so the live
+mainnet swap is pending funding (see
+[What is still needed](#what-is-still-needed-before-the-mainnet-demo)).
+
+**Try it yourself (read-only, no funds):**
+`npx tsx src/cli.ts preview --amount 1` hits the live Textile RFQ API and
+shows the real 1 USDT → ~18,4xx IDRX quote. Full pipeline on mocks:
+`npx tsx src/cli.ts payout --recipient 0x... --amount 1 --confirm-recipient-independent --dry-run`.
+
 ## How it works
 
 ```
